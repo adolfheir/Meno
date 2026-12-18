@@ -13,6 +13,7 @@ let package = Package(
         .package(path: "packages/MenoPluginKit"),
         .package(path: "packages/MenoCLIKit"),
         .package(path: "plugins/Reminders"),
+        .package(path: "plugins/ReviewHub"),
         .package(path: "packages/MenoControlProtocol"),
         .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", exact: "0.12.1"),
     ],
@@ -22,6 +23,7 @@ let package = Package(
             dependencies: [
                 .product(name: "MenoPluginKit", package: "MenoPluginKit"),
                 .product(name: "RemindersPlugin", package: "Reminders"),
+                .product(name: "ReviewHubPlugin", package: "ReviewHub"),
                 .product(name: "RemindersCore", package: "Reminders"),
                 .product(name: "RemindersSyncUI", package: "Reminders"),
                 .product(name: "MenoControlProtocol", package: "MenoControlProtocol"),

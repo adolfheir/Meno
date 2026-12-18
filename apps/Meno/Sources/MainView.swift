@@ -16,19 +16,23 @@ struct MenuPopoverView: View {
             HStack { Text("Meno").font(.system(size: 21, weight: .semibold, design: .rounded)); Spacer(); Text("留一点从容").font(.caption).foregroundStyle(MenoPalette.secondary) }
             Divider()
             ForEach(model.host.definitions, id: \.descriptor.id) { definition in
-                HStack(spacing: 12) {
-                    Button { onOpen(definition.descriptor.id) } label: {
-                        HStack(spacing: 13) {
-                            Image(systemName: definition.descriptor.symbol).font(.system(size: 21, weight: .light)).frame(width: 37, height: 40).background(MenoPalette.accent.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text(definition.descriptor.name).font(.system(size: 14, weight: .medium))
-                                Text(subtitle(definition.descriptor.id)).font(.caption).foregroundStyle(MenoPalette.secondary).lineLimit(1)
-                            }
-                            Spacer(minLength: 0)
-                        }.contentShape(Rectangle())
-                    }.buttonStyle(.plain).accessibilityIdentifier("tray.open." + definition.descriptor.id)
-                    Toggle("后台运行", isOn: Binding(get: { model.host.isRunning(definition.descriptor.id) }, set: { model.setEnabled($0, id: definition.descriptor.id) }))
-                        .labelsHidden().toggleStyle(.switch).controlSize(.small).disabled(!model.ready || model.host.busyIDs.contains(definition.descriptor.id)).accessibilityIdentifier("tray.toggle." + definition.descriptor.id)
+                if let menuEntry = definition.menuEntry {
+                    menuEntry()
+                } else {
+                    HStack(spacing: 12) {
+                        Button { onOpen(definition.descriptor.id) } label: {
+                            HStack(spacing: 13) {
+                                Image(systemName: definition.descriptor.symbol).font(.system(size: 21, weight: .light)).frame(width: 37, height: 40).background(MenoPalette.accent.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(definition.descriptor.name).font(.system(size: 14, weight: .medium))
+                                    Text(subtitle(definition.descriptor.id)).font(.caption).foregroundStyle(MenoPalette.secondary).lineLimit(1)
+                                }
+                                Spacer(minLength: 0)
+                            }.contentShape(Rectangle())
+                        }.buttonStyle(.plain).accessibilityIdentifier("tray.open." + definition.descriptor.id)
+                        Toggle("后台运行", isOn: Binding(get: { model.host.isRunning(definition.descriptor.id) }, set: { model.setEnabled($0, id: definition.descriptor.id) }))
+                            .labelsHidden().toggleStyle(.switch).controlSize(.small).disabled(!model.ready || model.host.busyIDs.contains(definition.descriptor.id)).accessibilityIdentifier("tray.toggle." + definition.descriptor.id)
+                    }
                 }
                 if let error = model.host.failures[definition.descriptor.id] { Text(error).font(.caption).foregroundStyle(.red) }
             }

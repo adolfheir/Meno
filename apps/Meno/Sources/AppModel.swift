@@ -4,6 +4,7 @@ import MenoControlProtocol
 import MenoPluginKit
 import RemindersCore
 import RemindersPlugin
+import ReviewHubPlugin
 import ServiceManagement
 import SwiftUI
 
@@ -70,7 +71,7 @@ final class AppModel: ObservableObject {
         let enabled = (try? module?.model.service.enabledPreference()) == true
         host = PluginHost(definitions: [PluginDefinition(descriptor: RemindersPlugin.descriptor, makePlugin: { _ in
             guard let module else { throw moduleError ?? ControlError("storage_error", "提醒数据不可用。") }; return module
-        })], enabledIDs: enabled ? [MenoIdentity.remindersID] : [], dataDirectory: MenoIdentity.dataDirectory.appendingPathComponent("Plugins")) { ids in
+        }), ReviewHubPlugin.definition], enabledIDs: enabled ? [MenoIdentity.remindersID] : [], dataDirectory: MenoIdentity.dataDirectory.appendingPathComponent("Plugins")) { ids in
             guard let module else { throw moduleError ?? ControlError("storage_error", "提醒数据不可用。") }
             try module.model.service.store.setMetadata("app_enabled", ids.contains(MenoIdentity.remindersID) ? "true" : "false")
         }

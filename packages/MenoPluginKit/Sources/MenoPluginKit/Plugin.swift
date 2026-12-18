@@ -40,13 +40,16 @@ public protocol MenoPlugin: AnyObject {
 
 public struct PluginDefinition {
     public let descriptor: PluginDescriptor
+    public let menuEntry: (@MainActor () -> AnyView)?
     public let makePlugin: @MainActor (PluginContext) throws -> any MenoPlugin
 
     public init(
         descriptor: PluginDescriptor,
+        menuEntry: (@MainActor () -> AnyView)? = nil,
         makePlugin: @escaping @MainActor (PluginContext) throws -> any MenoPlugin
     ) {
         self.descriptor = descriptor
+        self.menuEntry = menuEntry
         self.makePlugin = makePlugin
     }
 }
