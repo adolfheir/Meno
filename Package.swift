@@ -14,7 +14,7 @@ let package = Package(
         .package(path: "packages/MenoCLIKit"),
         .package(path: "plugins/Reminders"),
         .package(path: "packages/MenoControlProtocol"),
-        .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", exact: "0.12.1"),
+        .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", exact: "1.0.0"),
     ],
     targets: [
         .executableTarget(
